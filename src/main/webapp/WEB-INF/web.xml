@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <display-name>LAB9_IWEB</display-name>
+
+    <!-- =================== SERVLETS =================== -->
+
+    <!-- AuthController: maneja login y logout -->
+    <servlet>
+        <servlet-name>AuthController</servlet-name>
+        <servlet-class>org.example.lab9_productos.controllers.AuthController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AuthController</servlet-name>
+        <url-pattern>/auth</url-pattern>
+        <url-pattern>/logout</url-pattern>
+    </servlet-mapping>
+
+    <!-- ProductoController: lista y crea productos -->
+    <servlet>
+        <servlet-name>ProductoController</servlet-name>
+        <servlet-class>org.example.lab9_productos.controllers.ProductoController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ProductoController</servlet-name>
+        <url-pattern>/productos</url-pattern>
+        <url-pattern>/producto</url-pattern>
+    </servlet-mapping>
+
+    <!-- CarritoController: maneja el carrito de compras -->
+    <servlet>
+        <servlet-name>CarritoController</servlet-name>
+        <servlet-class>org.example.lab9_productos.controllers.CarritoController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>CarritoController</servlet-name>
+        <url-pattern>/carrito</url-pattern>
+    </servlet-mapping>
+
+    <!-- =================== CONFIGURACIÓN =================== -->
+
+    <!-- Página de inicio -->
+    <welcome-file-list>
+        <welcome-file>login.jsp</welcome-file>
+    </welcome-file-list>
+</web-app>
+
